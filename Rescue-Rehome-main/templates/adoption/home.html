@@ -1,0 +1,78 @@
+{% extends 'adoption/base.html' %}
+{% load static %}
+
+{% block title %} Rescue & Rehome{% endblock %}
+
+{% block content %}
+<form method="post" style="background-color: white; padding: 2rem; border-radius: 10px; margin-top: 2rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+    
+    <!-- Home Section -->
+    <div class="intro-content">
+        <section class="about-section" style="margin-top: 1rem; text-align: left;">
+            <div class="about-content">
+                <h2>Find Your Perfect Companion</h2>
+                <p>
+                    Welcome to Rescue & Rehome – your trusted platform for adopting and donating pets.  
+                    Whether you’re looking to give a dog, cat or any other pet a forever home,  
+                    or want to contribute to their care, we are here to connect you with loving animals in need.  
+                    Explore our adoption listings, learn about our mission, and become a part of the PetSite community today.
+                </p>
+
+                <h3>Our Mission</h3>
+                <p>
+                    At <strong>Rescue & Rehome</strong>, we believe that every animal deserves a chance at a happy life.  
+                    Our mission is to rescue abandoned and neglected pets, provide them with the necessary care, 
+                    and help them find loving, forever homes.
+                </p>
+
+                <h3>Why Choose Us?</h3>
+                <ul>
+                    <li>Reliable platform for pet adoption and donation</li>
+                    <li>Verified listings to ensure pet welfare</li>
+                    <li>Support for all types of pets – from dogs and cats to rabbits and birds</li>
+                    <li>A dedicated team focused on animal care and rehoming</li>
+                </ul>
+
+                <h3>Get Involved</h3>
+                <p>
+                    Join our mission by adopting a pet, donating to support their care, or spreading the word.  
+                    Together, we can make a difference in the lives of countless animals in need.
+                </p>
+                <h4 style="color: #FF6F61;">Want to Rescue an Animal?</h4>
+                   <p style="font-size: 16px; color: #333;">
+                    If you want to rescue an animal, please message us on our <a href="https://www.facebook.com/YOUR_PAGE" target="_blank" style="color: #0d6efd; text-decoration: underline;">Facebook account</a>. 
+                     Make sure to send clear pictures and proof of the animal that needs to be rescued.
+                   </p>
+            </div>
+        </section>
+
+        <!-- How You Can Help Section -->
+        <div class="how-help-section" style="margin-top: 3rem; text-align: center;">
+            <h2 style="font-size: 2.5rem; color: #333; margin-bottom: 0.5rem;">How you can help</h2>
+            <p style="font-size: 1.1rem; color: #666; margin: 0 auto 2rem; max-width: 800px; text-align: center;">Whether you choose to Donate or Adopt, you're giving them the second chance they've been waiting for.</p>
+            
+            <div class="help-cards-container" style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <!-- Donate Card -->
+                <div class="help-card" style="background-color: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 2rem; width: 300px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s ease; text-align: center;">
+                    <h3 style="font-size: 1.8rem; color: #333; margin-bottom: 1rem;">Donate</h3>
+                    <p style="font-size: 1rem; color: #666; line-height: 1.6; margin-bottom: 1.5rem;">We rely on your support to rescue and care for animals in need.</p>
+                    <a href="{% url 'donate' %}" class="help-button" style="display: inline-block; background-color: #FF6F61; color: #fff; padding: 0.75rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: bold; transition: background-color 0.3s;">Help save a life</a>
+                </div>
+
+                <!-- Adopt Card -->
+                <div class="help-card" style="background-color: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 2rem; width: 300px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s ease; text-align: center;">
+                    <h3 style="font-size: 1.8rem; color: #333; margin-bottom: 1rem;">Adopt</h3>
+                    <p style="font-size: 1rem; color: #666; line-height: 1.6; margin-bottom: 1.5rem;">Adopt and give a rescue animal a second chance at love.</p>
+                    <a href="{% url 'adopt' %}" class="help-button" style="display: inline-block; background-color: #FF6F61; color: #fff; padding: 0.75rem 1.5rem; border-radius: 5px; text-decoration: none; font-weight: bold; transition: background-color 0.3s;">Bring love home</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="intro-image" style="margin-top: 2rem;">
+            <img src="{% static 'adoption/images/animals.png' %}" alt="Happy pets looking for a home" style="max-width: 100%; height: auto; border-radius: 8px;">
+        </div>
+    </div>
+</form>
+{% endblock %}

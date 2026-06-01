@@ -1,0 +1,42 @@
+{% extends 'adoption/base.html' %}
+{% block title %}Sign Up - Rescue & Rehome{% endblock %}
+
+{% block content %}
+<section class="signup-section" style="padding: 20px; text-align: center;">
+    <h2>Sign Up</h2>
+    <div class="form-container">
+        {% if form.non_field_errors %}
+            <div style="color: red; margin-bottom: 10px;">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+            <div style="text-align: left; max-width: 400px; margin: 0 auto;">
+                {% for field in form %}
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div style="color: red; font-size: 0.9em; margin-top: 5px;">
+                                {% for error in field.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if field.help_text %}
+                            <small style="display: block; margin-top: 5px; color: #666;">{{ field.help_text|safe }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-group">
+                <button type="submit" class="button">Sign Up</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
